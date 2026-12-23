@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "title": "试航港 · 拦截演习",
+  "dimension": "shipyard:range",
+  "entry": {
+    "x": 0.5,
+    "y": 64,
+    "z": 18.5
+  },
+  "durationTicks": 2000,
+  "readyTicks": 80,
+  "lives": 4,
+  "maxActive": 2,
+  "spawns": [
+    {
+      "key": "wing",
+      "atTick": 10,
+      "position": {
+        "x": -6.5,
+        "y": 64,
+        "z": 1.5
+      },
+      "role": "rifle",
+      "required": false,
+      "unit": "90004",
+      "hp": 4500
+    },
+    {
+      "key": "tower",
+      "atTick": 35,
+      "position": {
+        "x": 6.5,
+        "y": 64,
+        "z": 1.5
+      },
+      "role": "gun",
+      "required": false,
+      "unit": "90002",
+      "hp": 5300
+    },
+    {
+      "key": "flagship",
+      "atTick": 130,
+      "after": [
+        "wing",
+        "tower"
+      ],
+      "position": {
+        "x": 0.5,
+        "y": 64,
+        "z": -7.5
+      },
+      "role": "siege",
+      "required": true,
+      "unit": "90003",
+      "hp": 18400
+    }
+  ]
+}

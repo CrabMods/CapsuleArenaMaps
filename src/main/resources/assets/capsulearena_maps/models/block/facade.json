@@ -1,0 +1,171 @@
+{
+ "textures": {
+  "particle": "minecraft:block/gray_concrete",
+  "cyan_terracotta": "capsulearena_maps:block/frontage",
+  "smooth_quartz": "capsulearena_maps:block/seam"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cyan_terracotta"
+    },
+    "south": {
+     "texture": "#cyan_terracotta"
+    },
+    "east": {
+     "texture": "#cyan_terracotta"
+    },
+    "west": {
+     "texture": "#cyan_terracotta"
+    },
+    "up": {
+     "texture": "#cyan_terracotta"
+    },
+    "down": {
+     "texture": "#cyan_terracotta"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    -0.01
+   ],
+   "to": [
+    16,
+    2,
+    0.06
+   ],
+   "faces": {
+    "north": {
+     "texture": "#smooth_quartz"
+    },
+    "south": {
+     "texture": "#smooth_quartz"
+    },
+    "east": {
+     "texture": "#smooth_quartz"
+    },
+    "west": {
+     "texture": "#smooth_quartz"
+    },
+    "up": {
+     "texture": "#smooth_quartz"
+    },
+    "down": {
+     "texture": "#smooth_quartz"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    15.94
+   ],
+   "to": [
+    16,
+    2,
+    16.009999999999998
+   ],
+   "faces": {
+    "north": {
+     "texture": "#smooth_quartz"
+    },
+    "south": {
+     "texture": "#smooth_quartz"
+    },
+    "east": {
+     "texture": "#smooth_quartz"
+    },
+    "west": {
+     "texture": "#smooth_quartz"
+    },
+    "up": {
+     "texture": "#smooth_quartz"
+    },
+    "down": {
+     "texture": "#smooth_quartz"
+    }
+   }
+  },
+  {
+   "from": [
+    -0.01,
+    0,
+    0
+   ],
+   "to": [
+    0.06,
+    2,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#smooth_quartz"
+    },
+    "south": {
+     "texture": "#smooth_quartz"
+    },
+    "east": {
+     "texture": "#smooth_quartz"
+    },
+    "west": {
+     "texture": "#smooth_quartz"
+    },
+    "up": {
+     "texture": "#smooth_quartz"
+    },
+    "down": {
+     "texture": "#smooth_quartz"
+    }
+   }
+  },
+  {
+   "from": [
+    15.94,
+    0,
+    0
+   ],
+   "to": [
+    16.009999999999998,
+    2,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#smooth_quartz"
+    },
+    "south": {
+     "texture": "#smooth_quartz"
+    },
+    "east": {
+     "texture": "#smooth_quartz"
+    },
+    "west": {
+     "texture": "#smooth_quartz"
+    },
+    "up": {
+     "texture": "#smooth_quartz"
+    },
+    "down": {
+     "texture": "#smooth_quartz"
+    }
+   }
+  }
+ ],
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false
+}

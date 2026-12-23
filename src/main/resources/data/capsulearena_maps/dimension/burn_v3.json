@@ -1,0 +1,18 @@
+{
+  "type": "capsulearena_maps:burn_v3",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "capsulearena_maps:burn_v3",
+      "lakes": false,
+      "features": false,
+      "structure_overrides": [],
+      "layers": [
+        {
+          "height": 1,
+          "block": "minecraft:bedrock"
+        }
+      ]
+    }
+  }
+}

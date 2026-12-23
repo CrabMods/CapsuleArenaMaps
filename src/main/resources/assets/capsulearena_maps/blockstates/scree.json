@@ -1,0 +1,76 @@
+{
+  "variants": {
+    "facing=north": [
+      {
+        "model": "capsulearena_maps:block/scree",
+        "y": 0
+      },
+      {
+        "model": "capsulearena_maps:block/scree_1",
+        "y": 0
+      },
+      {
+        "model": "capsulearena_maps:block/scree_2",
+        "y": 0
+      },
+      {
+        "model": "capsulearena_maps:block/scree_3",
+        "y": 0
+      }
+    ],
+    "facing=east": [
+      {
+        "model": "capsulearena_maps:block/scree",
+        "y": 90
+      },
+      {
+        "model": "capsulearena_maps:block/scree_1",
+        "y": 90
+      },
+      {
+        "model": "capsulearena_maps:block/scree_2",
+        "y": 90
+      },
+      {
+        "model": "capsulearena_maps:block/scree_3",
+        "y": 90
+      }
+    ],
+    "facing=south": [
+      {
+        "model": "capsulearena_maps:block/scree",
+        "y": 180
+      },
+      {
+        "model": "capsulearena_maps:block/scree_1",
+        "y": 180
+      },
+      {
+        "model": "capsulearena_maps:block/scree_2",
+        "y": 180
+      },
+      {
+        "model": "capsulearena_maps:block/scree_3",
+        "y": 180
+      }
+    ],
+    "facing=west": [
+      {
+        "model": "capsulearena_maps:block/scree",
+        "y": 270
+      },
+      {
+        "model": "capsulearena_maps:block/scree_1",
+        "y": 270
+      },
+      {
+        "model": "capsulearena_maps:block/scree_2",
+        "y": 270
+      },
+      {
+        "model": "capsulearena_maps:block/scree_3",
+        "y": 270
+      }
+    ]
+  }
+}

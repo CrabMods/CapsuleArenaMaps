@@ -1,0 +1,6 @@
+build/
+*.log
+.gradle/
+__pycache__/
+# Released archives this module compiles against.
+/libs/

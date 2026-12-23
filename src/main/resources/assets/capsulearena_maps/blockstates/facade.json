@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=false": {
+      "model": "capsulearena_maps:block/facade"
+    },
+    "open=true": {
+      "model": "capsulearena_maps:block/facade"
+    }
+  }
+}

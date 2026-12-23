@@ -1,0 +1,7 @@
+// Opt-in composite checkout. No edits to the framework or existing add-ons.
+settingsEvaluated { settings ->
+    if (settings.rootDir.name == 'CapsuleArenaCombatPort' && settings.findProject(':CapsuleArena')) {
+        settings.include ':CapsuleArenaMaps'
+        settings.project(':CapsuleArenaMaps').projectDir = new File(settings.rootDir, '../CapsuleArenaMaps')
+    }
+}

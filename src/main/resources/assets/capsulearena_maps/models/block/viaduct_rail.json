@@ -1,0 +1,205 @@
+{
+ "textures": {
+  "particle": "minecraft:block/gray_concrete",
+  "smooth_stone": "minecraft:block/smooth_stone",
+  "light_gray_concrete": "minecraft:block/light_gray_concrete",
+  "iron_block": "minecraft:block/iron_block",
+  "orange_concrete": "minecraft:block/orange_concrete"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    6
+   ],
+   "to": [
+    16,
+    3,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#smooth_stone"
+    },
+    "south": {
+     "texture": "#smooth_stone"
+    },
+    "east": {
+     "texture": "#smooth_stone"
+    },
+    "west": {
+     "texture": "#smooth_stone"
+    },
+    "up": {
+     "texture": "#smooth_stone"
+    },
+    "down": {
+     "texture": "#smooth_stone"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    3,
+    7
+   ],
+   "to": [
+    9,
+    15,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#light_gray_concrete"
+    },
+    "south": {
+     "texture": "#light_gray_concrete"
+    },
+    "east": {
+     "texture": "#light_gray_concrete"
+    },
+    "west": {
+     "texture": "#light_gray_concrete"
+    },
+    "up": {
+     "texture": "#light_gray_concrete"
+    },
+    "down": {
+     "texture": "#light_gray_concrete"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    5,
+    6
+   ],
+   "to": [
+    16,
+    8,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#iron_block"
+    },
+    "south": {
+     "texture": "#iron_block"
+    },
+    "east": {
+     "texture": "#iron_block"
+    },
+    "west": {
+     "texture": "#iron_block"
+    },
+    "up": {
+     "texture": "#iron_block"
+    },
+    "down": {
+     "texture": "#iron_block"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    11,
+    6
+   ],
+   "to": [
+    16,
+    14,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#iron_block"
+    },
+    "south": {
+     "texture": "#iron_block"
+    },
+    "east": {
+     "texture": "#iron_block"
+    },
+    "west": {
+     "texture": "#iron_block"
+    },
+    "up": {
+     "texture": "#iron_block"
+    },
+    "down": {
+     "texture": "#iron_block"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    11,
+    5.8
+   ],
+   "to": [
+    10,
+    14,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#orange_concrete"
+    },
+    "south": {
+     "texture": "#orange_concrete"
+    },
+    "east": {
+     "texture": "#orange_concrete"
+    },
+    "west": {
+     "texture": "#orange_concrete"
+    },
+    "up": {
+     "texture": "#orange_concrete"
+    },
+    "down": {
+     "texture": "#orange_concrete"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    11,
+    10
+   ],
+   "to": [
+    10,
+    14,
+    10.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#orange_concrete"
+    },
+    "south": {
+     "texture": "#orange_concrete"
+    },
+    "east": {
+     "texture": "#orange_concrete"
+    },
+    "west": {
+     "texture": "#orange_concrete"
+    },
+    "up": {
+     "texture": "#orange_concrete"
+    },
+    "down": {
+     "texture": "#orange_concrete"
+    }
+   }
+  }
+ ],
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false
+}

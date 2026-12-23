@@ -1,0 +1,333 @@
+{
+ "textures": {
+  "particle": "minecraft:block/gray_concrete",
+  "gray_concrete": "minecraft:block/gray_concrete",
+  "green_concrete": "minecraft:block/green_concrete",
+  "white_concrete": "minecraft:block/white_concrete",
+  "sea_lantern": "minecraft:block/sea_lantern"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    14
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#gray_concrete"
+    },
+    "south": {
+     "texture": "#gray_concrete"
+    },
+    "east": {
+     "texture": "#gray_concrete"
+    },
+    "west": {
+     "texture": "#gray_concrete"
+    },
+    "up": {
+     "texture": "#gray_concrete"
+    },
+    "down": {
+     "texture": "#gray_concrete"
+    }
+   }
+  },
+  {
+   "from": [
+    0.3,
+    0.4,
+    13
+   ],
+   "to": [
+    15.7,
+    15.6,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#green_concrete"
+    },
+    "south": {
+     "texture": "#green_concrete"
+    },
+    "east": {
+     "texture": "#green_concrete"
+    },
+    "west": {
+     "texture": "#green_concrete"
+    },
+    "up": {
+     "texture": "#green_concrete"
+    },
+    "down": {
+     "texture": "#green_concrete"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    14,
+    12.7
+   ],
+   "to": [
+    15,
+    15,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#white_concrete"
+    },
+    "south": {
+     "texture": "#white_concrete"
+    },
+    "east": {
+     "texture": "#white_concrete"
+    },
+    "west": {
+     "texture": "#white_concrete"
+    },
+    "up": {
+     "texture": "#white_concrete"
+    },
+    "down": {
+     "texture": "#white_concrete"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    1,
+    12.7
+   ],
+   "to": [
+    15,
+    2,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#sea_lantern"
+    },
+    "south": {
+     "texture": "#sea_lantern"
+    },
+    "east": {
+     "texture": "#sea_lantern"
+    },
+    "west": {
+     "texture": "#sea_lantern"
+    },
+    "up": {
+     "texture": "#sea_lantern"
+    },
+    "down": {
+     "texture": "#sea_lantern"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    10,
+    12.2
+   ],
+   "to": [
+    7,
+    11,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#sea_lantern"
+    },
+    "south": {
+     "texture": "#sea_lantern"
+    },
+    "east": {
+     "texture": "#sea_lantern"
+    },
+    "west": {
+     "texture": "#sea_lantern"
+    },
+    "up": {
+     "texture": "#sea_lantern"
+    },
+    "down": {
+     "texture": "#sea_lantern"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    9,
+    12.2
+   ],
+   "to": [
+    6,
+    10,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#sea_lantern"
+    },
+    "south": {
+     "texture": "#sea_lantern"
+    },
+    "east": {
+     "texture": "#sea_lantern"
+    },
+    "west": {
+     "texture": "#sea_lantern"
+    },
+    "up": {
+     "texture": "#sea_lantern"
+    },
+    "down": {
+     "texture": "#sea_lantern"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    8,
+    12.2
+   ],
+   "to": [
+    13,
+    9,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#sea_lantern"
+    },
+    "south": {
+     "texture": "#sea_lantern"
+    },
+    "east": {
+     "texture": "#sea_lantern"
+    },
+    "west": {
+     "texture": "#sea_lantern"
+    },
+    "up": {
+     "texture": "#sea_lantern"
+    },
+    "down": {
+     "texture": "#sea_lantern"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    7,
+    12.2
+   ],
+   "to": [
+    13,
+    8,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#sea_lantern"
+    },
+    "south": {
+     "texture": "#sea_lantern"
+    },
+    "east": {
+     "texture": "#sea_lantern"
+    },
+    "west": {
+     "texture": "#sea_lantern"
+    },
+    "up": {
+     "texture": "#sea_lantern"
+    },
+    "down": {
+     "texture": "#sea_lantern"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    6,
+    12.2
+   ],
+   "to": [
+    6,
+    7,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#sea_lantern"
+    },
+    "south": {
+     "texture": "#sea_lantern"
+    },
+    "east": {
+     "texture": "#sea_lantern"
+    },
+    "west": {
+     "texture": "#sea_lantern"
+    },
+    "up": {
+     "texture": "#sea_lantern"
+    },
+    "down": {
+     "texture": "#sea_lantern"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    5,
+    12.2
+   ],
+   "to": [
+    7,
+    6,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#sea_lantern"
+    },
+    "south": {
+     "texture": "#sea_lantern"
+    },
+    "east": {
+     "texture": "#sea_lantern"
+    },
+    "west": {
+     "texture": "#sea_lantern"
+    },
+    "up": {
+     "texture": "#sea_lantern"
+    },
+    "down": {
+     "texture": "#sea_lantern"
+    }
+   }
+  }
+ ],
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false
+}

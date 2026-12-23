@@ -1,0 +1,140 @@
+{
+ "textures": {
+  "particle": "minecraft:block/gray_concrete",
+  "cyan_terracotta": "minecraft:block/cyan_terracotta",
+  "warped_planks": "minecraft:block/warped_planks",
+  "oxidized_copper": "minecraft:block/oxidized_copper"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    3
+   ],
+   "to": [
+    16,
+    3,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cyan_terracotta"
+    },
+    "south": {
+     "texture": "#cyan_terracotta"
+    },
+    "east": {
+     "texture": "#cyan_terracotta"
+    },
+    "west": {
+     "texture": "#cyan_terracotta"
+    },
+    "up": {
+     "texture": "#cyan_terracotta"
+    },
+    "down": {
+     "texture": "#cyan_terracotta"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    13,
+    3
+   ],
+   "to": [
+    16,
+    16,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cyan_terracotta"
+    },
+    "south": {
+     "texture": "#cyan_terracotta"
+    },
+    "east": {
+     "texture": "#cyan_terracotta"
+    },
+    "west": {
+     "texture": "#cyan_terracotta"
+    },
+    "up": {
+     "texture": "#cyan_terracotta"
+    },
+    "down": {
+     "texture": "#cyan_terracotta"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    3,
+    7
+   ],
+   "to": [
+    16,
+    13,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#warped_planks"
+    },
+    "south": {
+     "texture": "#warped_planks"
+    },
+    "east": {
+     "texture": "#warped_planks"
+    },
+    "west": {
+     "texture": "#warped_planks"
+    },
+    "up": {
+     "texture": "#warped_planks"
+    },
+    "down": {
+     "texture": "#warped_planks"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    3,
+    4
+   ],
+   "to": [
+    9,
+    13,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#oxidized_copper"
+    },
+    "south": {
+     "texture": "#oxidized_copper"
+    },
+    "east": {
+     "texture": "#oxidized_copper"
+    },
+    "west": {
+     "texture": "#oxidized_copper"
+    },
+    "up": {
+     "texture": "#oxidized_copper"
+    },
+    "down": {
+     "texture": "#oxidized_copper"
+    }
+   }
+  }
+ ],
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false
+}

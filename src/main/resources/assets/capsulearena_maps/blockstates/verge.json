@@ -1,0 +1,76 @@
+{
+  "variants": {
+    "facing=north": [
+      {
+        "model": "capsulearena_maps:block/verge",
+        "y": 0
+      },
+      {
+        "model": "capsulearena_maps:block/verge_1",
+        "y": 0
+      },
+      {
+        "model": "capsulearena_maps:block/verge_2",
+        "y": 0
+      },
+      {
+        "model": "capsulearena_maps:block/verge_3",
+        "y": 0
+      }
+    ],
+    "facing=east": [
+      {
+        "model": "capsulearena_maps:block/verge",
+        "y": 90
+      },
+      {
+        "model": "capsulearena_maps:block/verge_1",
+        "y": 90
+      },
+      {
+        "model": "capsulearena_maps:block/verge_2",
+        "y": 90
+      },
+      {
+        "model": "capsulearena_maps:block/verge_3",
+        "y": 90
+      }
+    ],
+    "facing=south": [
+      {
+        "model": "capsulearena_maps:block/verge",
+        "y": 180
+      },
+      {
+        "model": "capsulearena_maps:block/verge_1",
+        "y": 180
+      },
+      {
+        "model": "capsulearena_maps:block/verge_2",
+        "y": 180
+      },
+      {
+        "model": "capsulearena_maps:block/verge_3",
+        "y": 180
+      }
+    ],
+    "facing=west": [
+      {
+        "model": "capsulearena_maps:block/verge",
+        "y": 270
+      },
+      {
+        "model": "capsulearena_maps:block/verge_1",
+        "y": 270
+      },
+      {
+        "model": "capsulearena_maps:block/verge_2",
+        "y": 270
+      },
+      {
+        "model": "capsulearena_maps:block/verge_3",
+        "y": 270
+      }
+    ]
+  }
+}

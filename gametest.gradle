@@ -1,0 +1,35 @@
+// Included only with -PmapsTest, leaving the playable jar free of test classes.
+sourceSets {
+    gameTest {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    }
+}
+def testJar=tasks.register('mapsTestJar',Jar){
+    archiveClassifier='gametest'
+    destinationDirectory=layout.buildDirectory.dir('test-artifacts')
+    from sourceSets.main.output
+    from sourceSets.gameTest.output
+    from(rootProject.file('src/main/resources/data/capsulearena/structure/empty.nbt')) { into 'data/capsulearena_maps/structure' }
+}
+def location = rootProject.file(providers.gradleProperty('minecraftModTestingRuntimeDirectory').get())
+if (location.parentFile.canonicalFile != project.layout.buildDirectory.get().asFile.canonicalFile ||
+        !location.name.matches('maps-test-[0-9]+')) throw new GradleException('Require a fresh maps test directory under build')
+def matches=project(':CapsuleArena')
+def stage=tasks.register('stageMapsGameTest',Copy){
+    from testJar
+    from matches.tasks.named('jar')
+    into new File(location,'mods')
+    doFirst {
+        if(new File(location,'world').exists())throw new GradleException('Test world exists')
+        def props=new File(location,'server.properties')
+        if(!props.exists()){
+            location.mkdirs()
+            props.text='sync-chunk-writes=false\n'
+        }
+    }
+}
+rootProject.neoForge.runs.named('gameTestServer').configure {
+    gameDirectory=location
+    systemProperty 'neoforge.enabledGameTestNamespaces','capsulearena_maps'
+}
+rootProject.tasks.named('runGameTestServer').configure {dependsOn stage}

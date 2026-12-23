@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "capsulearena_maps:block/tree_trunk",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "capsulearena_maps:block/tree_trunk",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "capsulearena_maps:block/tree_trunk",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "capsulearena_maps:block/tree_trunk",
+      "y": 270
+    }
+  }
+}
