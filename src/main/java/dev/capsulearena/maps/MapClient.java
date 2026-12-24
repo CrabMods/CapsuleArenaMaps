@@ -1,6 +1,7 @@
 package dev.capsulearena.maps;
 
 import dev.capsulearena.arena.client.ArenaRoomClient;
+import dev.capsulearena.arena.client.ArenaRoomSetupScreen;
 import dev.capsulearena.arena.client.SkyportScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
@@ -17,6 +18,14 @@ final class MapClient {
     private static final String[] OPTIONS={"ring","port","pass","leave","tokyo","burn","canyon","sky"};
     private record Frame(int x,int y,float scale) {
         static Frame of(Screen s){
+            if(s instanceof ArenaRoomSetupScreen setup){
+                // Imported room settings: the two rows of buttons stand above the dialog.
+                var window=Minecraft.getInstance().getWindow();
+                var v=dev.capsulearena.hud.SourceUiPanel.fit(window.getWidth()/window.getGuiScale(),window.getHeight()/window.getGuiScale());
+                double top=v.y()+setup.panel().dialog().root().y()*v.scale();
+                float f=(float)Math.min(1,Math.min((s.width-8)/412d,(top-34*v.scale())/40));
+                return new Frame(Math.round((s.width-412*f)/2),(int)Math.floor(top-4*v.scale()-108*f),f);
+            }
             float f=Math.min((s.width-8f)/412,(s.height-8f)/274);
             if(f>=1)f=Math.max(1,(float)Math.floor(f*2)/2);
             return new Frame(Math.round((s.width-412*f)/2),Math.round((s.height-274*f)/2),f);
@@ -63,7 +72,7 @@ final class MapClient {
     }
     private static boolean menu(Screen s){
         var view=ArenaRoomClient.current();
-        return s instanceof SkyportScreen&&view!=null&&view.mode()==0;
+        return (s instanceof SkyportScreen||s instanceof ArenaRoomSetupScreen)&&view!=null&&view.mode()==0;
     }
     private static void render(ScreenEvent.Render.Post e){
         if(!menu(e.getScreen()))return;

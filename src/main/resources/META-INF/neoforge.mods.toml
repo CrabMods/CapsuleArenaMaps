@@ -5,7 +5,7 @@ license="All Rights Reserved"
 config="capsulearena_maps.mixins.json"
 [[mods]]
 modId="capsulearena_maps"
-version="0.5.0"
+version="0.5.1"
 displayName="Capsule Arena Maps"
 [[dependencies.capsulearena_maps]]
 modId="capsulearena_matches"
