@@ -2,7 +2,7 @@
 
 Maps and co-op missions for Minecraft Java 1.21.1 and NeoForge 21.1. Requires matching versions of [Capsule Arena Combat Port](https://github.com/CrabMods/CapsuleArenaCombatPort) and [Capsule Arena](https://github.com/CrabMods/CapsuleArena) on the server and on every client. The mod ID is `capsulearena_maps`.
 
-Seven block-built maps live in their own dimensions. Two of them are co-op missions for one or more pilots. The four built-in mechs are enough to play everything. Map authors can add missions with a data pack or the Java API.
+Seven block-built maps live in their own dimensions. Two of them are co-op missions for one or more pilots. The built-in mechs are enough to play everything. Map authors can add missions with a data pack or the Java API.
 
 适用 Minecraft Java 1.21.1、NeoForge 21.1、Java 21。服务器和所有客户端都要安装同版本的框架、竞技场和本模组。
 
