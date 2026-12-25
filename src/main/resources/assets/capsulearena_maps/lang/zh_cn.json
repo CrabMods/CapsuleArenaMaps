@@ -106,5 +106,15 @@
   "arena.maps.custom_ready": "准备出击 · 击破 %s 个指定目标",
   "arena.maps.custom_progress": "指定目标 %s / %s",
   "entity.capsulearena_maps.sortie": "任务机体",
-  "arena.maps.missing_units": "缺少任务机体 %s，请先同步机体包。"
+  "arena.maps.missing_units": "缺少任务机体 %s，请先同步机体包。",
+  "arena.maps.tab": "地图",
+  "arena.maps.go": "前往",
+  "arena.maps.about.tokyo": "对战地图。双层道路、楼顶和可以打穿的临街店面。",
+  "arena.maps.about.canyon": "对战地图。谷底、石桥和两侧岩台。",
+  "arena.maps.about.burn": "合作任务。五分钟内击破三台攻城机。",
+  "arena.maps.about.sky": "合作任务。突破两队守军，再击破空中母舰。",
+  "arena.maps.about.ring": "对战地图。环形场地，沿斜坡可以上看台。",
+  "arena.maps.about.port": "对战地图。货桥，带升降机和坡道。",
+  "arena.maps.about.pass": "机关演示。踩住两侧格栅，打开闸门。",
+  "arena.maps.about.leave": "回到进入地图之前的位置。"
 }

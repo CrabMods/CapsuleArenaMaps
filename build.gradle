@@ -3,7 +3,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.140' apply false
 }
 group = 'dev.capsulearena'
-version = '0.5.1'
+version = '0.5.2'
 base.archivesName = 'capsulearena_maps'
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 repositories { mavenCentral() }

@@ -1,48 +1,32 @@
 package dev.capsulearena.maps;
 
-import dev.capsulearena.arena.client.ArenaRoomClient;
-import dev.capsulearena.arena.client.ArenaRoomSetupScreen;
-import dev.capsulearena.arena.client.SkyportScreen;
+import dev.capsulearena.arena.client.RoomMenuTab;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.*;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.common.NeoForge;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
 
-/** Optional map selector in the existing pre-room screen. Transport is a normal server command. */
+/** The map page of the room window, the mission display and the map visuals. */
 final class MapClient {
-    private static final String[] OPTIONS={"ring","port","pass","leave","tokyo","burn","canyon","sky"};
-    private record Frame(int x,int y,float scale) {
-        static Frame of(Screen s){
-            if(s instanceof ArenaRoomSetupScreen setup){
-                // Imported room settings: the two rows of buttons stand above the dialog.
-                var window=Minecraft.getInstance().getWindow();
-                var v=dev.capsulearena.hud.SourceUiPanel.fit(window.getWidth()/window.getGuiScale(),window.getHeight()/window.getGuiScale());
-                double top=v.y()+setup.panel().dialog().root().y()*v.scale();
-                float f=(float)Math.min(1,Math.min((s.width-8)/412d,(top-34*v.scale())/40));
-                return new Frame(Math.round((s.width-412*f)/2),(int)Math.floor(top-4*v.scale()-108*f),f);
-            }
-            float f=Math.min((s.width-8f)/412,(s.height-8f)/274);
-            if(f>=1)f=Math.max(1,(float)Math.floor(f*2)/2);
-            return new Frame(Math.round((s.width-412*f)/2),Math.round((s.height-274*f)/2),f);
-        }
-        int locate(double u,double v){
-            double a=(u-x)/scale-12,b=(v-y)/scale;
-            if(a<0||a>=388||b<68||b>=108||a%97>=94||b>=87&&b<89)return -1;
-            return (int)(a/97)+(b<87?4:0);
-        }
+    private static final java.util.Map<String,Block> OPTIONS=new java.util.LinkedHashMap<>();
+    static {
+        OPTIONS.put("tokyo",Blocks.SEA_LANTERN);OPTIONS.put("canyon",Blocks.RED_SANDSTONE);
+        OPTIONS.put("burn",Blocks.MAGMA_BLOCK);OPTIONS.put("sky",Blocks.IRON_BLOCK);
+        OPTIONS.put("ring",Blocks.HONEYCOMB_BLOCK);OPTIONS.put("port",Blocks.PRISMARINE_BRICKS);
+        OPTIONS.put("pass",Blocks.IRON_BARS);OPTIONS.put("leave",Blocks.GRASS_BLOCK);
     }
     static void register(net.neoforged.bus.api.IEventBus modBus){
         modBus.addListener(MapClient::renderers);
         modBus.addListener(MapClient::colors);
         modBus.addListener(MapClient::skies);
+        modBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e)->e.enqueueWork(()->RoomMenuTab.register(
+                new RoomMenuTab(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.FILLED_MAP),ArenaMaps.msg("tab"),MapClient::choices))));
         var bus=NeoForge.EVENT_BUS;
-        bus.addListener(MapClient::render);
-        bus.addListener(MapClient::click);
         bus.addListener(MapClient::ship);
         bus.addListener(MapClient::missionHud);
         bus.addListener(FirePlumes::render);
@@ -54,7 +38,7 @@ final class MapClient {
     }
     private static void skies(RegisterDimensionSpecialEffectsEvent event){
         for(var site:Site.values())if(site.rescaled()){
-            var id=net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(ArenaMaps.ID,site.worldId());
+            var id=ResourceLocation.fromNamespaceAndPath(ArenaMaps.ID,site.worldId());
             event.register(id,new net.minecraft.client.renderer.DimensionSpecialEffects(Float.NaN,true,
                     net.minecraft.client.renderer.DimensionSpecialEffects.SkyType.NORMAL,false,false){
                 @Override public net.minecraft.world.phys.Vec3 getBrightnessDependentFogColor(net.minecraft.world.phys.Vec3 c,float sun){
@@ -70,57 +54,39 @@ final class MapClient {
         event.registerEntityRenderer(RaidMob.TYPE.get(),dev.capsulearena.client.renderer.UnitMeshRenderer::new);
         event.registerBlockEntityRenderer(SignalBlock.TYPE.get(),ctx->new SignalRenderer());
     }
-    private static boolean menu(Screen s){
-        var view=ArenaRoomClient.current();
-        return (s instanceof SkyportScreen||s instanceof ArenaRoomSetupScreen)&&view!=null&&view.mode()==0;
-    }
-    private static void render(ScreenEvent.Render.Post e){
-        if(!menu(e.getScreen()))return;
+    /** Going to a map is a normal server command. */
+    private static java.util.List<RoomMenuTab.Choice> choices(){
         var mc=Minecraft.getInstance();
-        if(mc.level==null)return;
-        var current=ArenaMaps.current(mc.level);
-        var f=Frame.of(e.getScreen());
-        var g=e.getGuiGraphics();
-        int hover=f.locate(e.getMouseX(),e.getMouseY());
-        g.pose().pushPose();
-        g.pose().translate(f.x(),f.y(),210);g.pose().scale(f.scale(),f.scale(),1);
-        for(int i=0;i<OPTIONS.length;i++){
-            int x=12+97*(i%4),y=i<4?89:68;
-            boolean here=current!=null&&current.id.equals(OPTIONS[i]);
-            int tint=i==3?0xffffc165:0xff5debe4;
-            g.fill(x,y,x+94,y+19,hover==i?0xff29536a:0xeb152940);
-            g.fill(x,y+17,x+94,y+19,hover==i||here?tint:i>=4?0xff2e9ba3:0xff3c5876);
-            g.drawCenteredString(mc.font,ArenaMaps.msg(OPTIONS[i]),x+47,y+5,here||hover==i?tint:0xffe2efff);
-        }
-        g.pose().popPose();
+        var current=mc.level==null?null:ArenaMaps.current(mc.level);
+        return OPTIONS.entrySet().stream().map(e->new RoomMenuTab.Choice("map-"+e.getKey(),new net.minecraft.world.item.ItemStack(e.getValue()),
+                ArenaMaps.msg(e.getKey()),ArenaMaps.msg("about."+e.getKey()),ArenaMaps.msg(e.getKey().equals("leave")?"leave":"go"),
+                current!=null&&current.id.equals(e.getKey()),()->{
+                    mc.setScreen(null);
+                    if(mc.player!=null)mc.player.connection.sendCommand("arenamap "+e.getKey());
+                })).toList();
     }
-    private static void click(ScreenEvent.MouseButtonPressed.Pre e){
-        if(!menu(e.getScreen())||e.getButton()!=0)return;
-        var mc=Minecraft.getInstance();
-        int item=Frame.of(e.getScreen()).locate(e.getMouseX(),e.getMouseY());
-        if(item<0||mc.player==null||ArenaRoomClient.waiting())return;
-        e.setCanceled(true);mc.setScreen(null);
-        mc.player.connection.sendCommand("arenamap "+OPTIONS[item]);
-    }
+    private static final int BAR_WIDTH=182;
     private static void missionHud(RenderGuiEvent.Post e){
         var mc=Minecraft.getInstance();
         if(mc.options.hideGui||mc.screen!=null||mc.player==null||!(mc.player.getVehicle() instanceof MissionUnit u))return;
-        var g=e.getGuiGraphics();var data=u.getEntityData();int center=g.guiWidth()/2;
-        int width=Math.min(256,(int)(g.guiWidth()*.44));
-        int left=center-width/2,hp=data.get(MissionUnit.BAR);
+        var g=e.getGuiGraphics();var data=u.getEntityData();int hp=data.get(MissionUnit.BAR);
         if(hp==0)return;
-        int tint=hp<0?0xffff7c56:0xff70e3d8;
+        int center=g.guiWidth()/2,left=center-BAR_WIDTH/2;
+        String color=hp<0?"red":"blue";
         g.pose().pushPose();g.pose().translate(0,0,350);
-        g.fill(left-3,6,left+width+3,39,0xde0c1829);
-        g.fill(left,21,left+width,23,0xff395064);
-        g.fill(left,21,left+width*Math.min(100,Math.abs(hp))/100,23,tint);
-        for(int i=0;i<2;i++){
-            var line=data.get(i==0?MissionUnit.GOAL:MissionUnit.HINT);
-            float scale=Math.min(1f,(float)width/Math.max(1,mc.font.width(line)));
-            g.pose().pushPose();g.pose().translate(center,10+17*i,0);g.pose().scale(scale,scale,1);
-            g.drawCenteredString(mc.font,line,0,0,i==0?0xffffffff:0xffc2d8ee);
-            g.pose().popPose();
-        }
+        line(g,data.get(MissionUnit.GOAL),center,3,0xffffff);
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        g.blitSprite(ResourceLocation.withDefaultNamespace("boss_bar/"+color+"_background"),left,13,BAR_WIDTH,5);
+        int filled=BAR_WIDTH*Math.min(100,Math.abs(hp))/100;
+        if(filled>0)g.blitSprite(ResourceLocation.withDefaultNamespace("boss_bar/"+color+"_progress"),BAR_WIDTH,5,0,0,left,13,filled,5);
+        line(g,data.get(MissionUnit.HINT),center,21,0xe0e0e0);
+        g.pose().popPose();
+    }
+    private static void line(net.minecraft.client.gui.GuiGraphics g,net.minecraft.network.chat.Component text,int center,int y,int color){
+        var font=Minecraft.getInstance().font;
+        float scale=Math.min(1f,(g.guiWidth()-8f)/Math.max(1,font.width(text)));
+        g.pose().pushPose();g.pose().translate(center,y,0);g.pose().scale(scale,scale,1);
+        g.drawCenteredString(font,text,0,0,color);
         g.pose().popPose();
     }
     static void result(Debrief r){

@@ -106,5 +106,15 @@
   "arena.maps.custom_ready": "Prepare to destroy %s objectives",
   "arena.maps.custom_progress": "Objectives %s / %s",
   "entity.capsulearena_maps.sortie": "Mission unit",
-  "arena.maps.missing_units": "Missing mission units %s. Install matching packs."
+  "arena.maps.missing_units": "Missing mission units %s. Install matching packs.",
+  "arena.maps.tab": "Maps",
+  "arena.maps.go": "Go there",
+  "arena.maps.about.tokyo": "Battle map. A two-level road, rooftops and shopfronts that break open.",
+  "arena.maps.about.canyon": "Battle map. The canyon floor, a stone bridge and ledges on both sides.",
+  "arena.maps.about.burn": "Co-op mission. Destroy three siege units within five minutes.",
+  "arena.maps.about.sky": "Co-op mission. Break through two patrols, then bring down the carrier.",
+  "arena.maps.about.ring": "Battle map. A round arena with ramps up to its stands.",
+  "arena.maps.about.port": "Battle map. A cargo bridge with a lift and ramps.",
+  "arena.maps.about.pass": "Switch demo. Hold both grilles to open the gate.",
+  "arena.maps.about.leave": "Go back to where you came from."
 }

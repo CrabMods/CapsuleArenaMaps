@@ -5,12 +5,12 @@ license="All Rights Reserved"
 config="capsulearena_maps.mixins.json"
 [[mods]]
 modId="capsulearena_maps"
-version="0.5.1"
+version="0.5.2"
 displayName="Capsule Arena Maps"
 [[dependencies.capsulearena_maps]]
 modId="capsulearena_matches"
 type="required"
-versionRange="[0.1.0,0.2)"
+versionRange="[0.1.4,0.2)"
 ordering="AFTER"
 side="BOTH"
 [[dependencies.capsulearena_maps]]
